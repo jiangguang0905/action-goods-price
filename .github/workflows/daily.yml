@@ -5,6 +5,12 @@ on:
     - cron: "23 8 * * *"
       timezone: "Asia/Shanghai"
   workflow_dispatch:
+    inputs:
+      days:
+        description: "价格走势天数"
+        required: false
+        default: "7"
+        type: number
 
 permissions:
   contents: write
@@ -57,6 +63,7 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
           GROUP_ID: ${{ secrets.GROUP_ID }}
           OWNER_UNION_ID: ${{ secrets.OWNER_UNION_ID }}
+          REPORT_DAYS: ${{ inputs.days || '7' }}
         run: cmd /c run.bat
 
       - name: 回写价格库

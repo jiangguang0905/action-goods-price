@@ -37,7 +37,7 @@ check_config()
 
 UNION = CFG["union"]
 MAIL = CFG["mail"]
-REPORT = CFG["report"]
+REPORT = CFG["report"] | {"days": int(os.environ.get("REPORT_DAYS", CFG["report"]["days"]))}
 NAME = CFG["name"]
 RUNTIME = CFG["runtime"]
 
